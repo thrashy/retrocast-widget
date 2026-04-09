@@ -1,0 +1,24 @@
+#!/bin/bash
+# RetroCast Widget launcher
+# Usage:
+#   retrocast-widget              Launch normally (auto-starts)
+#   retrocast-widget --reset-city Clear saved city, pick a new one on launch
+#
+# Requires the app to be built and installed first.
+# For development, use: npm start
+
+if ! open -Ra "RetroCast Widget" 2>/dev/null; then
+  echo "Error: RetroCast Widget is not installed."
+  echo "Build it first with: npm run dist"
+  echo "Then drag the .app from dist/ to /Applications."
+  exit 1
+fi
+
+if [[ "$1" == "--reset-city" ]]; then
+  echo "Clearing saved data..."
+  rm -rf ~/Library/Application\ Support/retrocast-widget
+  echo "Done. Pick your new city on launch."
+  open -a "RetroCast Widget" --args --reset-city
+else
+  open -a "RetroCast Widget"
+fi
